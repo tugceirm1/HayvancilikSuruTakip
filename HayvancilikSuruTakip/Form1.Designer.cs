@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.dgvHayvanlar = new System.Windows.Forms.DataGridView();
-            this.button2 = new System.Windows.Forms.Button();
             this.txtKupeNo = new System.Windows.Forms.TextBox();
             this.txtHayvanAdi = new System.Windows.Forms.TextBox();
             this.txtTur = new System.Windows.Forms.TextBox();
@@ -45,29 +44,20 @@
             this.btnAra = new System.Windows.Forms.Button();
             this.cmbTurFiltre = new System.Windows.Forms.ComboBox();
             this.btnFiltrele = new System.Windows.Forms.Button();
+            this.btnAsiTedavi = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvHayvanlar)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvHayvanlar
             // 
             this.dgvHayvanlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHayvanlar.Location = new System.Drawing.Point(12, 195);
+            this.dgvHayvanlar.Location = new System.Drawing.Point(12, 164);
             this.dgvHayvanlar.Name = "dgvHayvanlar";
             this.dgvHayvanlar.RowHeadersWidth = 51;
             this.dgvHayvanlar.RowTemplate.Height = 24;
-            this.dgvHayvanlar.Size = new System.Drawing.Size(627, 164);
+            this.dgvHayvanlar.Size = new System.Drawing.Size(627, 179);
             this.dgvHayvanlar.TabIndex = 1;
             this.dgvHayvanlar.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHayvanlar_CellContentClick);
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(12, 141);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(214, 48);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "Hayvanları Listele";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // txtKupeNo
             // 
@@ -165,16 +155,16 @@
             // 
             // txtAra
             // 
-            this.txtAra.Location = new System.Drawing.Point(760, 225);
+            this.txtAra.Location = new System.Drawing.Point(760, 305);
             this.txtAra.Name = "txtAra";
-            this.txtAra.Size = new System.Drawing.Size(100, 22);
+            this.txtAra.Size = new System.Drawing.Size(121, 22);
             this.txtAra.TabIndex = 14;
             // 
             // btnAra
             // 
-            this.btnAra.Location = new System.Drawing.Point(865, 375);
+            this.btnAra.Location = new System.Drawing.Point(878, 444);
             this.btnAra.Name = "btnAra";
-            this.btnAra.Size = new System.Drawing.Size(75, 23);
+            this.btnAra.Size = new System.Drawing.Size(89, 37);
             this.btnAra.TabIndex = 15;
             this.btnAra.Text = "Arama";
             this.btnAra.UseVisualStyleBackColor = true;
@@ -187,26 +177,37 @@
             "tümü",
             "buyukbas",
             "kucukbas"});
-            this.cmbTurFiltre.Location = new System.Drawing.Point(760, 282);
+            this.cmbTurFiltre.Location = new System.Drawing.Point(760, 375);
             this.cmbTurFiltre.Name = "cmbTurFiltre";
             this.cmbTurFiltre.Size = new System.Drawing.Size(121, 24);
             this.cmbTurFiltre.TabIndex = 16;
             // 
             // btnFiltrele
             // 
-            this.btnFiltrele.Location = new System.Drawing.Point(744, 375);
+            this.btnFiltrele.Location = new System.Drawing.Point(730, 444);
             this.btnFiltrele.Name = "btnFiltrele";
-            this.btnFiltrele.Size = new System.Drawing.Size(75, 23);
+            this.btnFiltrele.Size = new System.Drawing.Size(89, 37);
             this.btnFiltrele.TabIndex = 18;
             this.btnFiltrele.Text = "Filtreleme";
             this.btnFiltrele.UseVisualStyleBackColor = true;
             this.btnFiltrele.Click += new System.EventHandler(this.btnFiltrele_Click);
+            // 
+            // btnAsiTedavi
+            // 
+            this.btnAsiTedavi.Location = new System.Drawing.Point(550, 565);
+            this.btnAsiTedavi.Name = "btnAsiTedavi";
+            this.btnAsiTedavi.Size = new System.Drawing.Size(172, 33);
+            this.btnAsiTedavi.TabIndex = 19;
+            this.btnAsiTedavi.Text = "Aşı / Tedavi Takvimi";
+            this.btnAsiTedavi.UseVisualStyleBackColor = true;
+            this.btnAsiTedavi.Click += new System.EventHandler(this.btnAsiTedavi_Click);
             // 
             // btnListele
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1112, 610);
+            this.Controls.Add(this.btnAsiTedavi);
             this.Controls.Add(this.btnFiltrele);
             this.Controls.Add(this.cmbTurFiltre);
             this.Controls.Add(this.btnAra);
@@ -222,7 +223,6 @@
             this.Controls.Add(this.txtTur);
             this.Controls.Add(this.txtHayvanAdi);
             this.Controls.Add(this.txtKupeNo);
-            this.Controls.Add(this.button2);
             this.Controls.Add(this.dgvHayvanlar);
             this.Name = "btnListele";
             this.Text = "Form1";
@@ -235,7 +235,6 @@
 
         #endregion
         private System.Windows.Forms.DataGridView dgvHayvanlar;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.TextBox txtKupeNo;
         private System.Windows.Forms.TextBox txtHayvanAdi;
         private System.Windows.Forms.TextBox txtTur;
@@ -251,6 +250,7 @@
         private System.Windows.Forms.Button btnAra;
         private System.Windows.Forms.ComboBox cmbTurFiltre;
         private System.Windows.Forms.Button btnFiltrele;
+        private System.Windows.Forms.Button btnAsiTedavi;
     }
 }
 

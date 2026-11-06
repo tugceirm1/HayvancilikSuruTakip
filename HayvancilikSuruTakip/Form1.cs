@@ -64,6 +64,29 @@ namespace HayvancilikSuruTakip
         private void Form1_Load(object sender, EventArgs e)
         {
 
+
+
+        {
+            try
+            {
+                var repository =
+                    new HayvancilikSuruTakip.Data.HayvanRepository();
+
+                dgvHayvanlar.DataSource =
+                    repository.HayvanlariListele();
+                    SiraNumaralariniGoster();
+
+                    dgvHayvanlar.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.Fill;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Hayvanlar yüklenemedi: " + ex.Message);
+            }
+
+        }
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -278,7 +301,8 @@ namespace HayvancilikSuruTakip
                 return;
             }
 
-            HayvanlariFiltrele(kupeNo, null);
+            
+            AramaVeFiltrelemeYap();
 
         }
 
@@ -288,7 +312,9 @@ namespace HayvancilikSuruTakip
         private void HayvanlariFiltrele(string kupeNo, string tur)
         {
 
+
             {
+
                 {
                     try
                     {
@@ -297,6 +323,7 @@ namespace HayvancilikSuruTakip
 
                         dgvHayvanlar.DataSource =
                             repo.HayvanlariFiltrele(kupeNo, tur);
+                        SiraNumaralariniGoster();
                     }
                     catch (Exception ex)
                     {
@@ -304,28 +331,29 @@ namespace HayvancilikSuruTakip
                     }
                 }
 
+
             }
 
         }
+        private void AramaVeFiltrelemeYap()
+        {
+            string kupeNo = txtAra.Text.Trim();
+            string tur = cmbTurFiltre.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(kupeNo))
+                kupeNo = null;
+
+            if (string.IsNullOrWhiteSpace(tur) || tur == "Tümü")
+                tur = null;
+
+            HayvanlariFiltrele(kupeNo, tur);
+        }
+
 
         private void btnFiltrele_Click(object sender, EventArgs e)
         {
+            AramaVeFiltrelemeYap();
 
-
-            {
-                string tur = cmbTurFiltre.Text;
-
-                if (string.IsNullOrWhiteSpace(tur))
-                {
-                    MessageBox.Show("Lütfen hayvan türü seçiniz.");
-                    return;
-                }
-
-                if (tur == "Tümü")
-                    tur = null;
-
-                HayvanlariFiltrele(null, tur);
-            }
         }
 
 
@@ -435,7 +463,28 @@ namespace HayvancilikSuruTakip
 
         }
 
+        private void btnAsiTedavi_Click(object sender, EventArgs e)
+        {
+            AsiTedaviForm form = new AsiTedaviForm();
+            form.ShowDialog();
+        }
+        private void SiraNumaralariniGoster()
+        {
+            for (int i = 0; i < dgvHayvanlar.Rows.Count; i++)
+            {
+                if (!dgvHayvanlar.Rows[i].IsNewRow)
+                {
+                    dgvHayvanlar.Rows[i].HeaderCell.Value =
+                        (i + 1).ToString();
+                }
+            }
 
+            dgvHayvanlar.RowHeadersWidth = 55;
+            if (dgvHayvanlar.Columns.Contains("HayvanID"))
+            {
+                dgvHayvanlar.Columns["HayvanID"].Visible = false;
+            }
+        }
     }
 }
 
