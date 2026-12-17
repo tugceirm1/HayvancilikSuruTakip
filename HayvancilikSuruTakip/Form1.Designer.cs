@@ -2,255 +2,565 @@
 {
     partial class btnListele
     {
-        /// <summary>
-        ///Gerekli tasarımcı değişkeni.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        ///Kullanılan tüm kaynakları temizleyin.
-        /// </summary>
-        ///<param name="disposing">yönetilen kaynaklar dispose edilmeliyse doğru; aksi halde yanlış.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer üretilen kod
-
-        /// <summary>
-        /// Tasarımcı desteği için gerekli metot - bu metodun 
-        ///içeriğini kod düzenleyici ile değiştirmeyin.
-        /// </summary>
+        #region Windows Form Designer generated code
         private void InitializeComponent()
         {
+            this.pnlUst = new System.Windows.Forms.Panel();
+            this.lblMarka = new System.Windows.Forms.Label();
+            this.lblBaslik = new System.Windows.Forms.Label();
+            this.pnlNavigasyon = new System.Windows.Forms.Panel();
+            this.btnAsiTedavi = new System.Windows.Forms.Button();
+            this.btnVerimKayit = new System.Windows.Forms.Button();
+            this.btnYapayZeka = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.pnlListe = new System.Windows.Forms.Panel();
+            this.lblListeBaslik = new System.Windows.Forms.Label();
+            this.lblArama = new System.Windows.Forms.Label();
+            this.lblTurFiltre = new System.Windows.Forms.Label();
+            this.txtAra = new System.Windows.Forms.TextBox();
+            this.cmbTurFiltre = new System.Windows.Forms.ComboBox();
+            this.btnAra = new System.Windows.Forms.Button();
+            this.btnSifirla = new System.Windows.Forms.Button();
+            this.lblKayitSayisi = new System.Windows.Forms.Label();
             this.dgvHayvanlar = new System.Windows.Forms.DataGridView();
+            this.pnlDuzenle = new System.Windows.Forms.Panel();
+            this.lblDuzenleBaslik = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.txtKupeNo = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.txtHayvanAdi = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.txtTur = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.txtCinsiyet = new System.Windows.Forms.TextBox();
             this.btnEkle = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.btnGuncelle = new System.Windows.Forms.Button();
             this.btnSil = new System.Windows.Forms.Button();
-            this.txtAra = new System.Windows.Forms.TextBox();
-            this.btnAra = new System.Windows.Forms.Button();
-            this.cmbTurFiltre = new System.Windows.Forms.ComboBox();
-            this.btnFiltrele = new System.Windows.Forms.Button();
-            this.btnAsiTedavi = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvHayvanlar)).BeginInit();
+            this.pnlUst.SuspendLayout();
+            this.pnlNavigasyon.SuspendLayout();
+            this.pnlListe.SuspendLayout();
+            this.pnlDuzenle.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // dgvHayvanlar
-            // 
-            this.dgvHayvanlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHayvanlar.Location = new System.Drawing.Point(12, 164);
-            this.dgvHayvanlar.Name = "dgvHayvanlar";
-            this.dgvHayvanlar.RowHeadersWidth = 51;
-            this.dgvHayvanlar.RowTemplate.Height = 24;
-            this.dgvHayvanlar.Size = new System.Drawing.Size(627, 179);
-            this.dgvHayvanlar.TabIndex = 1;
-            this.dgvHayvanlar.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHayvanlar_CellContentClick);
-            // 
-            // txtKupeNo
-            // 
-            this.txtKupeNo.Location = new System.Drawing.Point(37, 417);
-            this.txtKupeNo.Name = "txtKupeNo";
-            this.txtKupeNo.Size = new System.Drawing.Size(118, 22);
-            this.txtKupeNo.TabIndex = 3;
-            // 
-            // txtHayvanAdi
-            // 
-            this.txtHayvanAdi.Location = new System.Drawing.Point(279, 417);
-            this.txtHayvanAdi.Name = "txtHayvanAdi";
-            this.txtHayvanAdi.Size = new System.Drawing.Size(118, 22);
-            this.txtHayvanAdi.TabIndex = 4;
-            // 
-            // txtTur
-            // 
-            this.txtTur.Location = new System.Drawing.Point(37, 499);
-            this.txtTur.Name = "txtTur";
-            this.txtTur.Size = new System.Drawing.Size(118, 22);
-            this.txtTur.TabIndex = 5;
-            // 
-            // txtCinsiyet
-            // 
-            this.txtCinsiyet.Location = new System.Drawing.Point(279, 499);
-            this.txtCinsiyet.Name = "txtCinsiyet";
-            this.txtCinsiyet.Size = new System.Drawing.Size(118, 22);
-            this.txtCinsiyet.TabIndex = 6;
-            // 
-            // btnEkle
-            // 
-            this.btnEkle.Location = new System.Drawing.Point(22, 565);
-            this.btnEkle.Name = "btnEkle";
-            this.btnEkle.Size = new System.Drawing.Size(110, 33);
-            this.btnEkle.TabIndex = 7;
-            this.btnEkle.Text = "Hayvan Ekle";
-            this.btnEkle.UseVisualStyleBackColor = true;
-            this.btnEkle.Click += new System.EventHandler(this.btnEkle_Click);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(34, 375);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(62, 16);
-            this.label1.TabIndex = 8;
-            this.label1.Text = "Küpe No:";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(276, 375);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(79, 16);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "Hayvan adı:";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(34, 454);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(30, 16);
-            this.label3.TabIndex = 10;
-            this.label3.Text = "Tür:";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(276, 463);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(57, 16);
-            this.label4.TabIndex = 11;
-            this.label4.Text = "Cinsiyet:";
-            // 
-            // btnGuncelle
-            // 
-            this.btnGuncelle.Location = new System.Drawing.Point(175, 565);
-            this.btnGuncelle.Name = "btnGuncelle";
-            this.btnGuncelle.Size = new System.Drawing.Size(142, 33);
-            this.btnGuncelle.TabIndex = 12;
-            this.btnGuncelle.Text = "Hayvan Güncelle";
-            this.btnGuncelle.UseVisualStyleBackColor = true;
-            this.btnGuncelle.Click += new System.EventHandler(this.btnGuncelle_Click);
-            // 
-            // btnSil
-            // 
-            this.btnSil.Location = new System.Drawing.Point(358, 565);
-            this.btnSil.Name = "btnSil";
-            this.btnSil.Size = new System.Drawing.Size(119, 32);
-            this.btnSil.TabIndex = 13;
-            this.btnSil.Text = "Hayvan sil";
-            this.btnSil.UseVisualStyleBackColor = true;
-            this.btnSil.Click += new System.EventHandler(this.btnSil_Click);
-            // 
-            // txtAra
-            // 
-            this.txtAra.Location = new System.Drawing.Point(760, 305);
-            this.txtAra.Name = "txtAra";
-            this.txtAra.Size = new System.Drawing.Size(121, 22);
-            this.txtAra.TabIndex = 14;
-            // 
-            // btnAra
-            // 
-            this.btnAra.Location = new System.Drawing.Point(878, 444);
-            this.btnAra.Name = "btnAra";
-            this.btnAra.Size = new System.Drawing.Size(89, 37);
-            this.btnAra.TabIndex = 15;
-            this.btnAra.Text = "Arama";
-            this.btnAra.UseVisualStyleBackColor = true;
-            this.btnAra.Click += new System.EventHandler(this.btnAra_Click);
-            // 
-            // cmbTurFiltre
-            // 
-            this.cmbTurFiltre.FormattingEnabled = true;
-            this.cmbTurFiltre.Items.AddRange(new object[] {
-            "tümü",
-            "buyukbas",
-            "kucukbas"});
-            this.cmbTurFiltre.Location = new System.Drawing.Point(760, 375);
-            this.cmbTurFiltre.Name = "cmbTurFiltre";
-            this.cmbTurFiltre.Size = new System.Drawing.Size(121, 24);
-            this.cmbTurFiltre.TabIndex = 16;
-            // 
-            // btnFiltrele
-            // 
-            this.btnFiltrele.Location = new System.Drawing.Point(730, 444);
-            this.btnFiltrele.Name = "btnFiltrele";
-            this.btnFiltrele.Size = new System.Drawing.Size(89, 37);
-            this.btnFiltrele.TabIndex = 18;
-            this.btnFiltrele.Text = "Filtreleme";
-            this.btnFiltrele.UseVisualStyleBackColor = true;
-            this.btnFiltrele.Click += new System.EventHandler(this.btnFiltrele_Click);
-            // 
+
+            // pnlUst
+            this.pnlUst.Name = "pnlUst";
+            this.pnlUst.Location = new System.Drawing.Point(0, 0);
+            this.pnlUst.Size = new System.Drawing.Size(1120, 92);
+            this.pnlUst.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlUst.TabIndex = 0;
+            this.pnlUst.BackColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.pnlUst.TabStop = false;
+            // lblMarka
+            this.lblMarka.Name = "lblMarka";
+            this.lblMarka.Location = new System.Drawing.Point(24, 13);
+            this.lblMarka.Size = new System.Drawing.Size(500, 21);
+            this.lblMarka.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblMarka.TabIndex = 0;
+            this.lblMarka.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblMarka.ForeColor = System.Drawing.Color.FromArgb(154, 218, 193);
+            this.lblMarka.Text = "P12  /  HAYVANCILIK SÜRÜ TAKİP";
+            this.lblMarka.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblBaslik
+            this.lblBaslik.Name = "lblBaslik";
+            this.lblBaslik.Location = new System.Drawing.Point(22, 35);
+            this.lblBaslik.Size = new System.Drawing.Size(550, 43);
+            this.lblBaslik.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblBaslik.TabIndex = 0;
+            this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblBaslik.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.lblBaslik.Text = "Sürü yönetimi";
+            this.lblBaslik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // pnlNavigasyon
+            this.pnlNavigasyon.Name = "pnlNavigasyon";
+            this.pnlNavigasyon.Location = new System.Drawing.Point(20, 108);
+            this.pnlNavigasyon.Size = new System.Drawing.Size(1080, 62);
+            this.pnlNavigasyon.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlNavigasyon.TabIndex = 0;
+            this.pnlNavigasyon.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.pnlNavigasyon.TabStop = false;
             // btnAsiTedavi
-            // 
-            this.btnAsiTedavi.Location = new System.Drawing.Point(550, 565);
             this.btnAsiTedavi.Name = "btnAsiTedavi";
-            this.btnAsiTedavi.Size = new System.Drawing.Size(172, 33);
-            this.btnAsiTedavi.TabIndex = 19;
+            this.btnAsiTedavi.Location = new System.Drawing.Point(12, 11);
+            this.btnAsiTedavi.Size = new System.Drawing.Size(230, 40);
+            this.btnAsiTedavi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnAsiTedavi.TabIndex = 0;
+            this.btnAsiTedavi.BackColor = System.Drawing.Color.FromArgb(16, 111, 88);
+            this.btnAsiTedavi.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnAsiTedavi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnAsiTedavi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAsiTedavi.FlatAppearance.BorderSize = 0;
+            this.btnAsiTedavi.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(5, 100, 77);
+            this.btnAsiTedavi.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 91, 68);
+            this.btnAsiTedavi.UseVisualStyleBackColor = false;
+            this.btnAsiTedavi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAsiTedavi.Text = "Aşı / Tedavi Takvimi";
-            this.btnAsiTedavi.UseVisualStyleBackColor = true;
             this.btnAsiTedavi.Click += new System.EventHandler(this.btnAsiTedavi_Click);
-            // 
-            // btnListele
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1112, 610);
-            this.Controls.Add(this.btnAsiTedavi);
-            this.Controls.Add(this.btnFiltrele);
-            this.Controls.Add(this.cmbTurFiltre);
-            this.Controls.Add(this.btnAra);
-            this.Controls.Add(this.txtAra);
-            this.Controls.Add(this.btnSil);
-            this.Controls.Add(this.btnGuncelle);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.btnEkle);
-            this.Controls.Add(this.txtCinsiyet);
-            this.Controls.Add(this.txtTur);
-            this.Controls.Add(this.txtHayvanAdi);
-            this.Controls.Add(this.txtKupeNo);
-            this.Controls.Add(this.dgvHayvanlar);
+            // btnVerimKayit
+            this.btnVerimKayit.Name = "btnVerimKayit";
+            this.btnVerimKayit.Location = new System.Drawing.Point(254, 11);
+            this.btnVerimKayit.Size = new System.Drawing.Size(225, 40);
+            this.btnVerimKayit.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnVerimKayit.TabIndex = 1;
+            this.btnVerimKayit.BackColor = System.Drawing.Color.FromArgb(231, 246, 240);
+            this.btnVerimKayit.ForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.btnVerimKayit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnVerimKayit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVerimKayit.FlatAppearance.BorderSize = 1;
+            this.btnVerimKayit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 226, 229);
+            this.btnVerimKayit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(220, 235, 229);
+            this.btnVerimKayit.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(211, 226, 220);
+            this.btnVerimKayit.UseVisualStyleBackColor = false;
+            this.btnVerimKayit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVerimKayit.Text = "Süt / Verim Kayıtları";
+            this.btnVerimKayit.Click += new System.EventHandler(this.btnVerimKayit_Click);
+            // btnYapayZeka
+            this.btnYapayZeka.Name = "btnYapayZeka";
+            this.btnYapayZeka.Location = new System.Drawing.Point(491, 11);
+            this.btnYapayZeka.Size = new System.Drawing.Size(225, 40);
+            this.btnYapayZeka.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnYapayZeka.TabIndex = 2;
+            this.btnYapayZeka.BackColor = System.Drawing.Color.FromArgb(231, 246, 240);
+            this.btnYapayZeka.ForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.btnYapayZeka.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnYapayZeka.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnYapayZeka.FlatAppearance.BorderSize = 1;
+            this.btnYapayZeka.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 226, 229);
+            this.btnYapayZeka.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(220, 235, 229);
+            this.btnYapayZeka.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(211, 226, 220);
+            this.btnYapayZeka.UseVisualStyleBackColor = false;
+            this.btnYapayZeka.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnYapayZeka.Text = "Yapay Zekâ Analizi";
+            this.btnYapayZeka.Click += new System.EventHandler(this.btnYapayZeka_Click);
+            // button1
+            this.button1.Name = "button1";
+            this.button1.Location = new System.Drawing.Point(728, 11);
+            this.button1.Size = new System.Drawing.Size(252, 40);
+            this.button1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.button1.TabIndex = 3;
+            this.button1.BackColor = System.Drawing.Color.FromArgb(231, 246, 240);
+            this.button1.ForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.FlatAppearance.BorderSize = 1;
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 226, 229);
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(220, 235, 229);
+            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(211, 226, 220);
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.Text = "Analiz ve Raporlama";
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            // pnlListe
+            this.pnlListe.Name = "pnlListe";
+            this.pnlListe.Location = new System.Drawing.Point(20, 186);
+            this.pnlListe.Size = new System.Drawing.Size(728, 404);
+            this.pnlListe.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlListe.TabIndex = 0;
+            this.pnlListe.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.pnlListe.TabStop = false;
+            // lblListeBaslik
+            this.lblListeBaslik.Name = "lblListeBaslik";
+            this.lblListeBaslik.Location = new System.Drawing.Point(16, 12);
+            this.lblListeBaslik.Size = new System.Drawing.Size(380, 33);
+            this.lblListeBaslik.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblListeBaslik.TabIndex = 0;
+            this.lblListeBaslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblListeBaslik.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.lblListeBaslik.Text = "Hayvan kayıtları";
+            this.lblListeBaslik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblArama
+            this.lblArama.Name = "lblArama";
+            this.lblArama.Location = new System.Drawing.Point(16, 56);
+            this.lblArama.Size = new System.Drawing.Size(220, 22);
+            this.lblArama.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblArama.TabIndex = 0;
+            this.lblArama.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblArama.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.lblArama.Text = "Küpe numarası";
+            this.lblArama.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblTurFiltre
+            this.lblTurFiltre.Name = "lblTurFiltre";
+            this.lblTurFiltre.Location = new System.Drawing.Point(242, 56);
+            this.lblTurFiltre.Size = new System.Drawing.Size(120, 22);
+            this.lblTurFiltre.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblTurFiltre.TabIndex = 0;
+            this.lblTurFiltre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblTurFiltre.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.lblTurFiltre.Text = "Hayvan türü";
+            this.lblTurFiltre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtAra
+            this.txtAra.Name = "txtAra";
+            this.txtAra.AccessibleName = "Küpe numarası ile ara";
+            this.txtAra.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtAra_KeyDown);
+            this.txtAra.Location = new System.Drawing.Point(16, 82);
+            this.txtAra.Size = new System.Drawing.Size(210, 28);
+            this.txtAra.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.txtAra.TabIndex = 0;
+            this.txtAra.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtAra.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtAra.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.txtAra.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // cmbTurFiltre
+            this.cmbTurFiltre.Name = "cmbTurFiltre";
+            this.cmbTurFiltre.AccessibleName = "Hayvan türü filtresi";
+            this.cmbTurFiltre.Location = new System.Drawing.Point(242, 82);
+            this.cmbTurFiltre.Size = new System.Drawing.Size(120, 30);
+            this.cmbTurFiltre.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.cmbTurFiltre.TabIndex = 1;
+            this.cmbTurFiltre.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmbTurFiltre.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.cmbTurFiltre.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.cmbTurFiltre.FormattingEnabled = true;
+            this.cmbTurFiltre.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbTurFiltre.Items.AddRange(new object[] { "Tümü", "buyukbas", "kucukbas" });
+            // btnAra
+            this.btnAra.Name = "btnAra";
+            this.btnAra.Location = new System.Drawing.Point(374, 78);
+            this.btnAra.Size = new System.Drawing.Size(117, 34);
+            this.btnAra.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnAra.TabIndex = 2;
+            this.btnAra.BackColor = System.Drawing.Color.FromArgb(16, 111, 88);
+            this.btnAra.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnAra.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnAra.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAra.FlatAppearance.BorderSize = 0;
+            this.btnAra.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(5, 100, 77);
+            this.btnAra.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 91, 68);
+            this.btnAra.UseVisualStyleBackColor = false;
+            this.btnAra.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAra.Text = "Ara / Filtrele";
+            this.btnAra.Click += new System.EventHandler(this.btnAra_Click);
+            // btnSifirla
+            this.btnSifirla.Name = "btnSifirla";
+            this.btnSifirla.Location = new System.Drawing.Point(503, 78);
+            this.btnSifirla.Size = new System.Drawing.Size(128, 34);
+            this.btnSifirla.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnSifirla.TabIndex = 3;
+            this.btnSifirla.BackColor = System.Drawing.Color.FromArgb(231, 246, 240);
+            this.btnSifirla.ForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.btnSifirla.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSifirla.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSifirla.FlatAppearance.BorderSize = 1;
+            this.btnSifirla.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 226, 229);
+            this.btnSifirla.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(216, 235, 227);
+            this.btnSifirla.UseVisualStyleBackColor = false;
+            this.btnSifirla.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSifirla.Text = "Tümünü Göster";
+            this.btnSifirla.AccessibleName = "Aramayı temizle ve tüm hayvanları göster";
+            this.btnSifirla.Click += new System.EventHandler(this.btnSifirla_Click);
+            // lblKayitSayisi
+            this.lblKayitSayisi.Name = "lblKayitSayisi";
+            this.lblKayitSayisi.Location = new System.Drawing.Point(520, 15);
+            this.lblKayitSayisi.Size = new System.Drawing.Size(192, 29);
+            this.lblKayitSayisi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.lblKayitSayisi.BackColor = System.Drawing.Color.FromArgb(231, 246, 240);
+            this.lblKayitSayisi.ForeColor = System.Drawing.Color.FromArgb(16, 111, 88);
+            this.lblKayitSayisi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblKayitSayisi.Text = "0 kayıt";
+            this.lblKayitSayisi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // dgvHayvanlar
+            this.dgvHayvanlar.Name = "dgvHayvanlar";
+            this.dgvHayvanlar.AccessibleName = "Hayvan kayıtları tablosu";
+            this.dgvHayvanlar.Location = new System.Drawing.Point(16, 128);
+            this.dgvHayvanlar.Size = new System.Drawing.Size(696, 260);
+            this.dgvHayvanlar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.dgvHayvanlar.TabIndex = 4;
+            this.dgvHayvanlar.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.dgvHayvanlar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvHayvanlar.GridColor = System.Drawing.Color.FromArgb(215, 226, 229);
+            this.dgvHayvanlar.AllowUserToAddRows = false;
+            this.dgvHayvanlar.AllowUserToDeleteRows = false;
+            this.dgvHayvanlar.AllowUserToResizeRows = false;
+            this.dgvHayvanlar.ReadOnly = true;
+            this.dgvHayvanlar.MultiSelect = false;
+            this.dgvHayvanlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvHayvanlar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvHayvanlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvHayvanlar.ColumnHeadersHeight = 40;
+            this.dgvHayvanlar.EnableHeadersVisualStyles = false;
+            this.dgvHayvanlar.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            this.dgvHayvanlar.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvHayvanlar.RowTemplate.Height = 36;
+            this.dgvHayvanlar.RowHeadersVisible = true;
+            this.dgvHayvanlar.RowHeadersWidth = 55;
+            System.Windows.Forms.DataGridViewCellStyle dgvHayvanlarColumnHeadersDefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            dgvHayvanlarColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            dgvHayvanlarColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dgvHayvanlarColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            dgvHayvanlarColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dgvHayvanlarColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dgvHayvanlarColumnHeadersDefaultCellStyle.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dgvHayvanlarColumnHeadersDefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvHayvanlar.ColumnHeadersDefaultCellStyle = dgvHayvanlarColumnHeadersDefaultCellStyle;
+            System.Windows.Forms.DataGridViewCellStyle dgvHayvanlarDefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            dgvHayvanlarDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dgvHayvanlarDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            dgvHayvanlarDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(210, 237, 226);
+            dgvHayvanlarDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            dgvHayvanlarDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dgvHayvanlarDefaultCellStyle.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.dgvHayvanlar.DefaultCellStyle = dgvHayvanlarDefaultCellStyle;
+            System.Windows.Forms.DataGridViewCellStyle dgvHayvanlarAlternatingRowsDefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            dgvHayvanlarAlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(245, 249, 249);
+            this.dgvHayvanlar.AlternatingRowsDefaultCellStyle = dgvHayvanlarAlternatingRowsDefaultCellStyle;
+            System.Windows.Forms.DataGridViewCellStyle dgvHayvanlarRowHeadersDefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            dgvHayvanlarRowHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(231, 239, 242);
+            dgvHayvanlarRowHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            dgvHayvanlarRowHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(210, 237, 226);
+            dgvHayvanlarRowHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            dgvHayvanlarRowHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dgvHayvanlar.RowHeadersDefaultCellStyle = dgvHayvanlarRowHeadersDefaultCellStyle;
+            this.dgvHayvanlar.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHayvanlar_CellContentClick);
+            this.dgvHayvanlar.SelectionChanged += new System.EventHandler(this.dgvHayvanlar_SelectionChanged);
+            this.dgvHayvanlar.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvHayvanlar_DataBindingComplete);
+            // pnlDuzenle
+            this.pnlDuzenle.Name = "pnlDuzenle";
+            this.pnlDuzenle.Location = new System.Drawing.Point(764, 186);
+            this.pnlDuzenle.Size = new System.Drawing.Size(336, 404);
+            this.pnlDuzenle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlDuzenle.TabIndex = 0;
+            this.pnlDuzenle.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.pnlDuzenle.TabStop = false;
+            // lblDuzenleBaslik
+            this.lblDuzenleBaslik.Name = "lblDuzenleBaslik";
+            this.lblDuzenleBaslik.Location = new System.Drawing.Point(16, 12);
+            this.lblDuzenleBaslik.Size = new System.Drawing.Size(300, 33);
+            this.lblDuzenleBaslik.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblDuzenleBaslik.TabIndex = 0;
+            this.lblDuzenleBaslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblDuzenleBaslik.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.lblDuzenleBaslik.Text = "Hayvan bilgileri";
+            this.lblDuzenleBaslik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // label1
+            this.label1.Name = "label1";
+            this.label1.Location = new System.Drawing.Point(16, 55);
+            this.label1.Size = new System.Drawing.Size(300, 20);
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.label1.TabIndex = 0;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.label1.Text = "Küpe numarası";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtKupeNo
+            this.txtKupeNo.Name = "txtKupeNo";
+            this.txtKupeNo.AccessibleName = "Küpe numarası";
+            this.txtKupeNo.Location = new System.Drawing.Point(16, 78);
+            this.txtKupeNo.Size = new System.Drawing.Size(304, 29);
+            this.txtKupeNo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.txtKupeNo.TabIndex = 0;
+            this.txtKupeNo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtKupeNo.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtKupeNo.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.txtKupeNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // label2
+            this.label2.Name = "label2";
+            this.label2.Location = new System.Drawing.Point(16, 115);
+            this.label2.Size = new System.Drawing.Size(300, 20);
+            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.label2.TabIndex = 0;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.label2.Text = "Hayvan adı";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtHayvanAdi
+            this.txtHayvanAdi.Name = "txtHayvanAdi";
+            this.txtHayvanAdi.AccessibleName = "Hayvan adı";
+            this.txtHayvanAdi.Location = new System.Drawing.Point(16, 138);
+            this.txtHayvanAdi.Size = new System.Drawing.Size(304, 29);
+            this.txtHayvanAdi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.txtHayvanAdi.TabIndex = 1;
+            this.txtHayvanAdi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtHayvanAdi.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtHayvanAdi.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.txtHayvanAdi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // label3
+            this.label3.Name = "label3";
+            this.label3.Location = new System.Drawing.Point(16, 175);
+            this.label3.Size = new System.Drawing.Size(300, 20);
+            this.label3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.label3.TabIndex = 0;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.label3.Text = "Hayvan türü";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtTur
+            this.txtTur.Name = "txtTur";
+            this.txtTur.AccessibleName = "Hayvan türü";
+            this.txtTur.Location = new System.Drawing.Point(16, 198);
+            this.txtTur.Size = new System.Drawing.Size(304, 29);
+            this.txtTur.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.txtTur.TabIndex = 2;
+            this.txtTur.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtTur.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtTur.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.txtTur.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // label4
+            this.label4.Name = "label4";
+            this.label4.Location = new System.Drawing.Point(16, 235);
+            this.label4.Size = new System.Drawing.Size(300, 20);
+            this.label4.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.label4.TabIndex = 0;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(83, 103, 114);
+            this.label4.Text = "Cinsiyet";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtCinsiyet
+            this.txtCinsiyet.Name = "txtCinsiyet";
+            this.txtCinsiyet.AccessibleName = "Cinsiyet";
+            this.txtCinsiyet.Location = new System.Drawing.Point(16, 258);
+            this.txtCinsiyet.Size = new System.Drawing.Size(304, 29);
+            this.txtCinsiyet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.txtCinsiyet.TabIndex = 3;
+            this.txtCinsiyet.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.txtCinsiyet.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtCinsiyet.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.txtCinsiyet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // btnEkle
+            this.btnEkle.Name = "btnEkle";
+            this.btnEkle.Location = new System.Drawing.Point(16, 302);
+            this.btnEkle.Size = new System.Drawing.Size(304, 36);
+            this.btnEkle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnEkle.TabIndex = 4;
+            this.btnEkle.BackColor = System.Drawing.Color.FromArgb(16, 111, 88);
+            this.btnEkle.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnEkle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEkle.FlatAppearance.BorderSize = 0;
+            this.btnEkle.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(5, 100, 77);
+            this.btnEkle.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 91, 68);
+            this.btnEkle.UseVisualStyleBackColor = false;
+            this.btnEkle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEkle.Text = "+  Hayvan Ekle";
+            this.btnEkle.Click += new System.EventHandler(this.btnEkle_Click);
+            // btnGuncelle
+            this.btnGuncelle.Name = "btnGuncelle";
+            this.btnGuncelle.Location = new System.Drawing.Point(16, 350);
+            this.btnGuncelle.Size = new System.Drawing.Size(187, 36);
+            this.btnGuncelle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnGuncelle.TabIndex = 5;
+            this.btnGuncelle.BackColor = System.Drawing.Color.FromArgb(24, 47, 59);
+            this.btnGuncelle.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnGuncelle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGuncelle.FlatAppearance.BorderSize = 0;
+            this.btnGuncelle.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(13, 36, 48);
+            this.btnGuncelle.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(4, 27, 39);
+            this.btnGuncelle.UseVisualStyleBackColor = false;
+            this.btnGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGuncelle.Text = "Güncelle";
+            this.btnGuncelle.Click += new System.EventHandler(this.btnGuncelle_Click);
+            // btnSil
+            this.btnSil.Name = "btnSil";
+            this.btnSil.Location = new System.Drawing.Point(215, 350);
+            this.btnSil.Size = new System.Drawing.Size(105, 36);
+            this.btnSil.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.btnSil.TabIndex = 6;
+            this.btnSil.BackColor = System.Drawing.Color.FromArgb(252, 237, 237);
+            this.btnSil.ForeColor = System.Drawing.Color.FromArgb(173, 46, 53);
+            this.btnSil.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSil.FlatAppearance.BorderSize = 1;
+            this.btnSil.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(240, 201, 201);
+            this.btnSil.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 226, 226);
+            this.btnSil.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(232, 217, 217);
+            this.btnSil.UseVisualStyleBackColor = false;
+            this.btnSil.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSil.Text = "Sil";
+            this.btnSil.Click += new System.EventHandler(this.btnSil_Click);
+            this.pnlUst.Controls.Add(this.lblMarka);
+            this.pnlUst.Controls.Add(this.lblBaslik);
+            this.pnlNavigasyon.Controls.Add(this.btnAsiTedavi);
+            this.pnlNavigasyon.Controls.Add(this.btnVerimKayit);
+            this.pnlNavigasyon.Controls.Add(this.btnYapayZeka);
+            this.pnlNavigasyon.Controls.Add(this.button1);
+            this.pnlListe.Controls.Add(this.lblListeBaslik);
+            this.pnlListe.Controls.Add(this.lblArama);
+            this.pnlListe.Controls.Add(this.lblTurFiltre);
+            this.pnlListe.Controls.Add(this.txtAra);
+            this.pnlListe.Controls.Add(this.cmbTurFiltre);
+            this.pnlListe.Controls.Add(this.btnAra);
+            this.pnlListe.Controls.Add(this.btnSifirla);
+            this.pnlListe.Controls.Add(this.lblKayitSayisi);
+            this.pnlListe.Controls.Add(this.dgvHayvanlar);
+            this.pnlDuzenle.Controls.Add(this.lblDuzenleBaslik);
+            this.pnlDuzenle.Controls.Add(this.label1);
+            this.pnlDuzenle.Controls.Add(this.txtKupeNo);
+            this.pnlDuzenle.Controls.Add(this.label2);
+            this.pnlDuzenle.Controls.Add(this.txtHayvanAdi);
+            this.pnlDuzenle.Controls.Add(this.label3);
+            this.pnlDuzenle.Controls.Add(this.txtTur);
+            this.pnlDuzenle.Controls.Add(this.label4);
+            this.pnlDuzenle.Controls.Add(this.txtCinsiyet);
+            this.pnlDuzenle.Controls.Add(this.btnEkle);
+            this.pnlDuzenle.Controls.Add(this.btnGuncelle);
+            this.pnlDuzenle.Controls.Add(this.btnSil);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(1120, 610);
+            this.MinimumSize = new System.Drawing.Size(1056, 640);
+            this.BackColor = System.Drawing.Color.FromArgb(239, 244, 246);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.ForeColor = System.Drawing.Color.FromArgb(27, 47, 57);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Name = "btnListele";
-            this.Text = "Form1";
+            this.Text = "P12 | Hayvancılık Sürü Takip";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.Controls.Add(this.pnlUst);
+            this.Controls.Add(this.pnlNavigasyon);
+            this.Controls.Add(this.pnlListe);
+            this.Controls.Add(this.pnlDuzenle);
             ((System.ComponentModel.ISupportInitialize)(this.dgvHayvanlar)).EndInit();
+            this.pnlDuzenle.ResumeLayout(false);
+            this.pnlDuzenle.PerformLayout();
+            this.pnlListe.ResumeLayout(false);
+            this.pnlListe.PerformLayout();
+            this.pnlNavigasyon.ResumeLayout(false);
+            this.pnlNavigasyon.PerformLayout();
+            this.pnlUst.ResumeLayout(false);
+            this.pnlUst.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
-
         #endregion
+
+        private System.Windows.Forms.Panel pnlUst;
+        private System.Windows.Forms.Label lblMarka;
+        private System.Windows.Forms.Label lblBaslik;
+        private System.Windows.Forms.Panel pnlNavigasyon;
+        private System.Windows.Forms.Button btnAsiTedavi;
+        private System.Windows.Forms.Button btnVerimKayit;
+        private System.Windows.Forms.Button btnYapayZeka;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Panel pnlListe;
+        private System.Windows.Forms.Label lblListeBaslik;
+        private System.Windows.Forms.Label lblArama;
+        private System.Windows.Forms.Label lblTurFiltre;
+        private System.Windows.Forms.TextBox txtAra;
+        private System.Windows.Forms.ComboBox cmbTurFiltre;
+        private System.Windows.Forms.Button btnAra;
+        private System.Windows.Forms.Button btnSifirla;
+        private System.Windows.Forms.Label lblKayitSayisi;
         private System.Windows.Forms.DataGridView dgvHayvanlar;
+        private System.Windows.Forms.Panel pnlDuzenle;
+        private System.Windows.Forms.Label lblDuzenleBaslik;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtKupeNo;
+        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtHayvanAdi;
+        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtTur;
+        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtCinsiyet;
         private System.Windows.Forms.Button btnEkle;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btnGuncelle;
         private System.Windows.Forms.Button btnSil;
-        private System.Windows.Forms.TextBox txtAra;
-        private System.Windows.Forms.Button btnAra;
-        private System.Windows.Forms.ComboBox cmbTurFiltre;
-        private System.Windows.Forms.Button btnFiltrele;
-        private System.Windows.Forms.Button btnAsiTedavi;
     }
 }
-

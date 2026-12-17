@@ -33,8 +33,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -46,6 +50,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AnalizRaporForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AnalizRaporForm.Designer.cs">
+      <DependentUpon>AnalizRaporForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="AsiTedaviForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,11 +84,29 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Security\PasswordHelper.cs" />
     <Compile Include="Security\Oturum.cs" />
+    <Compile Include="VerimKayitForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VerimKayitForm.Designer.cs">
+      <DependentUpon>VerimKayitForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="YapayZekaAnalizForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="YapayZekaAnalizForm.Designer.cs">
+      <DependentUpon>YapayZekaAnalizForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AnalizRaporForm.resx">
+      <DependentUpon>AnalizRaporForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AsiTedaviForm.resx">
       <DependentUpon>AsiTedaviForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GirisForm.resx">
+      <DependentUpon>GirisForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="HesapDegistirForm.resx">
       <DependentUpon>HesapDegistirForm.cs</DependentUpon>
@@ -95,6 +123,13 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="VerimKayitForm.resx">
+      <DependentUpon>VerimKayitForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="YapayZekaAnalizForm.resx">
+      <DependentUpon>YapayZekaAnalizForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

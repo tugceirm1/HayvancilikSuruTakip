@@ -1,0 +1,14 @@
+﻿P12 - Yapay Zekâ Verim ve Sağlık Analizi | Yeni tasarım
+
+1. Visual Studio'da çalıştırmayı Shift+F5 ile durdur, çözümü kaydet ve yedekle.
+2. Ayıklanan iki .cs dosyasını mevcut YapayZekaAnalizForm.cs dosyasının bulunduğu gerçek proje klasörüne kopyala.
+   Bu projede önceki işlemde kullanılan konum:
+   C:\Users\tuğçe irem\source\repos\HayvancilikSuruTakip_GitHub\HayvancilikSuruTakip
+3. Hedefteki dosyaları değiştir seçeneğini kullan.
+4. Visual Studio'ya dön; uyarı gelirse tümünü yeniden yükle.
+5. Derle > Çözümü Temizle; ardından Derle > Çözümü Yeniden Derle. F5 ile başlat.
+
+YapayZekaAnalizForm.cs içinde eski tasarımı uygulayan çağrı devre dışı bırakılmıştır.
+Gemini, Telegram, SQL ve analiz kodları ile kontrol isimleri ve olay bağlantıları aynen korunmuştur.
+AnalizRaporForm, Form1, Aşı/Tedavi ve .resx dosyalarına dokunulmamıştır.
+Windows üzerinde derleme ve çalıştırma kontrolü gereklidir.

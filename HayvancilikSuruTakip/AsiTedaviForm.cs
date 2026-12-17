@@ -8,6 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Net.Http;
+
 
 namespace HayvancilikSuruTakip
 {
@@ -68,11 +70,195 @@ namespace HayvancilikSuruTakip
         }
 
 
-
-        private void AsiTedaviForm_Load(object sender, EventArgs e)
+        private async Task<bool> TelegramBildirimGonder(string mesaj)
         {
 
+            {
+                string token = Environment.GetEnvironmentVariable(
+                    "TELEGRAM_BOT_TOKEN", EnvironmentVariableTarget.User);
+
+                string chatId = Environment.GetEnvironmentVariable(
+                    "TELEGRAM_CHAT_ID", EnvironmentVariableTarget.User);
+
+                if (string.IsNullOrWhiteSpace(token) ||
+                    string.IsNullOrWhiteSpace(chatId))
+                {
+                    MessageBox.Show("Telegram ayarları eksik!");
+                    return false;
+                }
+
+                try
+                {
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.Timeout = TimeSpan.FromSeconds(15);
+
+                        string url =
+                            $"https://api.telegram.org/bot{token}/sendMessage";
+
+                        var veriler = new Dictionary<string, string>
+            {
+                { "chat_id", chatId },
+                { "text", mesaj }
+            };
+
+                        var cevap = await client.PostAsync(
+                            url, new FormUrlEncodedContent(veriler));
+
+                        if (!cevap.IsSuccessStatusCode)
+                        {
+                            MessageBox.Show("Bildirim gönderilemedi. HTTP: "
+                                + (int)cevap.StatusCode);
+
+                            return false;
+                        }
+
+                        return true;
+                    }
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Telegram bağlantı hatası!");
+                    return false;
+                }
+            }
         }
+        private async Task TelegramAsiHatirlatmalariniKontrolEt()
+        {
+
+            {
+                string baglanti = @"Server=localhost\SQLEXPRESS21;
+        Database=HayvancilikDB;
+        Integrated Security=True;
+        TrustServerCertificate=True;";
+
+                try
+                {
+                    DataTable tablo = new DataTable();
+
+                    using (SqlConnection con = new SqlConnection(baglanti))
+                    {
+                        string sorgu = @"
+                SELECT AsiKayitID, HayvanID, AsiAdi,
+                SonrakiAsiTarihi,
+                DATEDIFF(DAY, GETDATE(),
+                SonrakiAsiTarihi) AS KalanGun
+                FROM dbo.AsiKayitlari
+                WHERE DATEDIFF(DAY, GETDATE(),
+                SonrakiAsiTarihi)
+                BETWEEN 0 AND ISNULL(HatirlatmaGun, 7)
+                AND (
+                    BildirimGonderilenAsiTarihi IS NULL
+                    OR BildirimGonderilenAsiTarihi
+                    <> SonrakiAsiTarihi
+                )";
+
+                        using (SqlDataAdapter adapter =
+                            new SqlDataAdapter(sorgu, con))
+                        {
+                            adapter.Fill(tablo);
+                        }
+
+                        foreach (DataRow satir in tablo.Rows)
+                        {
+                            DateTime asiTarihi = Convert.ToDateTime(
+                                satir["SonrakiAsiTarihi"]);
+
+                            string mesaj =
+                                "AŞI HATIRLATMASI\n" +
+                                "Hayvan ID: " + satir["HayvanID"] + "\n" +
+                                "Aşı: " + satir["AsiAdi"] + "\n" +
+                                "Aşı tarihi: " +
+                                asiTarihi.ToString("dd.MM.yyyy") + "\n" +
+                                "Kalan gün: " + satir["KalanGun"];
+
+                            bool basarili =
+                                await TelegramBildirimGonder(mesaj);
+
+                            if (basarili)
+                            {
+                                con.Open();
+
+                                string guncelle = @"
+                        UPDATE dbo.AsiKayitlari
+                        SET BildirimGonderilenAsiTarihi = @Tarih
+                        WHERE AsiKayitID = @ID
+                        AND SonrakiAsiTarihi = @Tarih";
+
+                                using (SqlCommand cmd =
+                                    new SqlCommand(guncelle, con))
+                                {
+                                    cmd.Parameters.AddWithValue(
+                                        "@Tarih", asiTarihi.Date);
+
+                                    cmd.Parameters.AddWithValue(
+                                        "@ID", satir["AsiKayitID"]);
+
+                                    cmd.ExecuteNonQuery();
+                                }
+
+                                con.Close();
+                            }
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Aşı bildirim kontrolünde hata oluştu.");
+                }
+
+
+            }
+        }
+        private System.Windows.Forms.Timer bildirimTimer;
+        private bool bildirimKontrolEdiliyor = false;
+        private async void AsiTedaviForm_Load(object sender, EventArgs e)
+        {
+
+
+
+            {
+                bildirimTimer = new System.Windows.Forms.Timer();
+
+                bildirimTimer.Interval = 300000;
+
+                bildirimTimer.Tick += async (s, args) =>
+                {
+                    await BildirimKontrolEt();
+                };
+
+                this.FormClosed += (s, args) =>
+                {
+                    bildirimTimer.Stop();
+                    bildirimTimer.Dispose();
+                };
+
+                await BildirimKontrolEt();
+
+                if (!IsDisposed)
+                    bildirimTimer.Start();
+            }
+        }
+        private async Task BildirimKontrolEt()
+        {
+            if (bildirimKontrolEdiliyor)
+                return;
+
+            bildirimKontrolEdiliyor = true;
+
+            try
+            {
+                await TelegramAsiHatirlatmalariniKontrolEt();
+            }
+            finally
+            {
+                bildirimKontrolEdiliyor = false;
+            }
+        }
+
+
+
+
 
         private void btnKaydet_Click(object sender, EventArgs e)
         {
@@ -109,9 +295,8 @@ namespace HayvancilikSuruTakip
                         int tekrarGun = (int)nudTekrarGun.Value;
                         int hatirlatmaGun = (int)nudHatirlatmaGun.Value;
 
-                        DateTime? sonrakiTarih = tekrarGun > 0
-                            ? tarih.AddDays(tekrarGun)
-                            : (DateTime?)null;
+                        DateTime? sonrakiTarih =
+                            Hafta13IsKurallari.SonrakiAsiTarihi(tarih, tekrarGun);
 
                         string sorgu = @"
                 INSERT INTO dbo.AsiKayitlari
@@ -230,7 +415,7 @@ namespace HayvancilikSuruTakip
         }
 
 
-private void AsiHatirlatmalariniKontrolEt()
+        private void AsiHatirlatmalariniKontrolEt()
         {
             string baglanti =
                 @"Server=localhost\SQLEXPRESS21;Database=HayvancilikDB;Integrated Security=True;TrustServerCertificate=True;";

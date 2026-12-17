@@ -16,9 +16,12 @@ namespace HayvancilikSuruTakip
     {
         public btnListele()
         {
-           
+
             InitializeComponent();
-       // ProfesyonelTasarimUygula();
+            // ProfesyonelTasarimUygula();
+            // HAFTA14: klavye ile arama, varsayılan filtre ve erişilebilir kontrol isimleri.
+            if (cmbTurFiltre.Items.Count > 0)
+                cmbTurFiltre.SelectedIndex = 0;
 
             if (Oturum.Rol == "Uzman")
             {
@@ -31,20 +34,36 @@ namespace HayvancilikSuruTakip
             {
                 Text = "Kullanıcı: " + Oturum.KullaniciAdi +
            " | Rol: " + Oturum.Rol,
-                AutoSize = true,
-                Location = new System.Drawing.Point(20, 60),
-                ForeColor = System.Drawing.Color.DarkBlue
+                AutoSize = false,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleRight,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Size = new Size(410, 23),
+                Location = new Point(pnlUst.ClientSize.Width - 434, 60),
+                Font = new Font("Segoe UI", 9F),
+                BackColor = pnlUst.BackColor,
+                ForeColor = Color.FromArgb(200, 225, 219)
             };
 
-            Controls.Add(lblOturum);
+            pnlUst.Controls.Add(lblOturum);
             lblOturum.BringToFront();
             Button btnHesap = new Button
             {
                 Text = "Hesap Bilgilerimi Değiştir",
-                Width = 210,
+                Width = 218,
                 Height = 35,
-                Location = new Point(20, 20)
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Location = new Point(pnlUst.ClientSize.Width - 242, 15),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(45, 77, 86),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
             };
+
+            btnHesap.FlatAppearance.BorderSize = 0;
+            btnHesap.FlatAppearance.MouseOverBackColor = Color.FromArgb(57, 98, 106);
 
             btnHesap.Click += (sender, e) =>
             {
@@ -57,35 +76,39 @@ namespace HayvancilikSuruTakip
                 }
             };
 
-            Controls.Add(btnHesap);
+            pnlUst.Controls.Add(btnHesap);
             btnHesap.BringToFront();
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            txtKupeNo.Clear();
+            txtHayvanAdi.Clear();
+            txtTur.Clear();
+            txtCinsiyet.Clear();
+            dgvHayvanlar.ClearSelection();
 
 
-
-        {
-            try
             {
-                var repository =
-                    new HayvancilikSuruTakip.Data.HayvanRepository();
+                try
+                {
+                    var repository =
+                        new HayvancilikSuruTakip.Data.HayvanRepository();
 
-                dgvHayvanlar.DataSource =
-                    repository.HayvanlariListele();
+                    dgvHayvanlar.DataSource =
+                        repository.HayvanlariListele();
                     SiraNumaralariniGoster();
 
                     dgvHayvanlar.AutoSizeColumnsMode =
                     DataGridViewAutoSizeColumnsMode.Fill;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Hayvanlar yüklenemedi: " + ex.Message);
-            }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Hayvanlar yüklenemedi: " + ex.Message);
+                }
 
-        }
+            }
 
         }
 
@@ -232,7 +255,7 @@ namespace HayvancilikSuruTakip
                     yeniCinsiyet
                 );
 
-                MessageBox.Show("Güncelleme komutu çalıştırıldı. Listeyi kontrol edin.");
+                MessageBox.Show("Hayvan başarıyla güncellendi!");
 
                 dgvHayvanlar.DataSource =
                     repository.HayvanlariListele();
@@ -240,9 +263,9 @@ namespace HayvancilikSuruTakip
             catch (Exception ex)
             {
                 MessageBox.Show("Güncelleme hatası: " + ex.Message);
+                SiraNumaralariniGoster();
             }
 
-            MessageBox.Show("Hayvan başarıyla güncellendi!");
         }
 
         private void btnSil_Click(object sender, EventArgs e)
@@ -292,22 +315,57 @@ namespace HayvancilikSuruTakip
 
         private void btnAra_Click(object sender, EventArgs e)
         {
-
-            string kupeNo = txtAra.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(kupeNo))
+            string kupe = txtAra.Text.Trim();
+            string tur = cmbTurFiltre.Text.Trim();
+            if (string.IsNullOrWhiteSpace(kupe) &&
+                (string.IsNullOrWhiteSpace(tur) ||
+                 string.Equals(tur, "Tümü", StringComparison.OrdinalIgnoreCase)))
             {
-                MessageBox.Show("Lütfen küpe numarası giriniz.");
+                ListeyiYenile();
                 return;
             }
 
-            
             AramaVeFiltrelemeYap();
-
         }
 
+        private void btnSifirla_Click(object sender, EventArgs e)
+        {
+            txtAra.Clear();
+            if (cmbTurFiltre.Items.Count > 0)
+                cmbTurFiltre.SelectedIndex = 0;
+            ListeyiYenile();
+            txtAra.Focus();
+        }
 
-        
+        private void txtAra_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                e.Handled = true;
+                btnAra.PerformClick();
+            }
+        }
+
+        private void ListeyiYenile()
+        {
+            try
+            {
+                var repo = new HayvancilikSuruTakip.Data.HayvanRepository();
+                dgvHayvanlar.DataSource = repo.HayvanlariListele();
+                SiraNumaralariniGoster();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Liste yenilenemedi: " + ex.Message);
+            }
+        }
+
+        // Her veri yenilemesinde (ekle, güncelle, sil, ara) okunaklı başlıklar ve kayıt sayısı.
+        private void dgvHayvanlar_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            SiraNumaralariniGoster();
+        }
 
         private void HayvanlariFiltrele(string kupeNo, string tur)
         {
@@ -343,7 +401,7 @@ namespace HayvancilikSuruTakip
             if (string.IsNullOrWhiteSpace(kupeNo))
                 kupeNo = null;
 
-            if (string.IsNullOrWhiteSpace(tur) || tur == "Tümü")
+            if (string.IsNullOrWhiteSpace(tur) || string.Equals(tur, "Tümü", StringComparison.OrdinalIgnoreCase))
                 tur = null;
 
             HayvanlariFiltrele(kupeNo, tur);
@@ -484,9 +542,83 @@ namespace HayvancilikSuruTakip
             {
                 dgvHayvanlar.Columns["HayvanID"].Visible = false;
             }
+
+            if (dgvHayvanlar.Columns.Contains("KupeNo"))
+                dgvHayvanlar.Columns["KupeNo"].HeaderText = "Küpe numarası";
+            if (dgvHayvanlar.Columns.Contains("HayvanAdi"))
+                dgvHayvanlar.Columns["HayvanAdi"].HeaderText = "Hayvan adı";
+            if (dgvHayvanlar.Columns.Contains("Tur"))
+                dgvHayvanlar.Columns["Tur"].HeaderText = "Tür";
+            if (dgvHayvanlar.Columns.Contains("Cinsiyet"))
+                dgvHayvanlar.Columns["Cinsiyet"].HeaderText = "Cinsiyet";
+            int adet = dgvHayvanlar.Rows.GetRowCount(DataGridViewElementStates.Visible);
+            if (dgvHayvanlar.NewRowIndex >= 0)
+                adet--;
+            lblKayitSayisi.Text = Math.Max(0, adet) + " kayıt";
+        }
+        private void dgvHayvanlar_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvHayvanlar.CurrentRow == null ||
+                dgvHayvanlar.CurrentRow.IsNewRow)
+                return;
+
+            txtHayvanAdi.Text =
+                dgvHayvanlar.CurrentRow.Cells["HayvanAdi"].Value?.ToString();
+
+            txtTur.Text =
+                dgvHayvanlar.CurrentRow.Cells["Tur"].Value?.ToString();
+
+            txtCinsiyet.Text =
+                dgvHayvanlar.CurrentRow.Cells["Cinsiyet"].Value?.ToString();
+
+
+            if (dgvHayvanlar.CurrentRow == null ||
+                dgvHayvanlar.CurrentRow.IsNewRow ||
+                dgvHayvanlar.SelectedRows.Count == 0)
+                return;
+
+            DataGridViewRow satir = dgvHayvanlar.CurrentRow;
+
+            txtKupeNo.Text =
+                satir.Cells["KupeNo"].Value?.ToString() ?? "";
+
+            txtHayvanAdi.Text =
+                satir.Cells["HayvanAdi"].Value?.ToString() ?? "";
+
+            txtTur.Text =
+                satir.Cells["Tur"].Value?.ToString() ?? "";
+
+            txtCinsiyet.Text =
+                satir.Cells["Cinsiyet"].Value?.ToString() ?? "";
+        }
+
+        private void btnYapayZeka_Click(object sender, EventArgs e)
+        {
+
+            {
+                YapayZekaAnalizForm form = new YapayZekaAnalizForm();
+                form.ShowDialog();
+            }
+        }
+
+        private void btnVerimKayit_Click(object sender, EventArgs e)
+        {
+            using (VerimKayitForm form = new VerimKayitForm())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            using (AnalizRaporForm form = new AnalizRaporForm())
+            {
+                form.ShowDialog();
+            }
         }
     }
 }
+
 
 
 
